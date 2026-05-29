@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost and Found Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <h2><i class="fa-solid fa-box-open"></i> Lost & Found</h2>
+    <a href="#dashboard" class="active">Dashboard</a>
+    <a href="#form">Report Item</a>
+    <a href="#items">Items</a>
+    <a href="#claims">Claims</a>
+  </aside>
+
+  <main class="main">
+    <section id="dashboard" class="hero">
+      <h1>Lost and Found Management System</h1>
+      <p>Report, search, claim, and manage lost or found campus items.</p>
+    </section>
+
+    <section class="cards">
+      <div class="card red"><h3>Lost Items</h3><p id="lostCount">0</p></div>
+      <div class="card blue"><h3>Found Items</h3><p id="foundCount">0</p></div>
+      <div class="card green"><h3>Claimed</h3><p id="claimedCount">0</p></div>
+      <div class="card purple"><h3>Returned</h3><p id="returnedCount">0</p></div>
+    </section>
+
+    <section class="panel" id="form">
+      <h2>Report Lost / Found Item</h2>
+      <form id="itemForm">
+        <input type="hidden" id="editId" />
+        <input type="text" id="itemName" placeholder="Item Name" required />
+        <textarea id="description" placeholder="Description" required></textarea>
+        <input type="text" id="category" placeholder="Category e.g. Gadget, ID, Book" required />
+        <input type="text" id="location" placeholder="Location" required />
+        <input type="date" id="date" required />
+        <input type="url" id="image" placeholder="Image URL optional" />
+        <select id="status" required>
+          <option>Lost</option>
+          <option>Found</option>
+          <option>Claimed</option>
+          <option>Returned</option>
+        </select>
+        <button type="submit">Save Item</button>
+      </form>
+    </section>
+
+    <section class="panel tools">
+      <input type="text" id="searchInput" placeholder="Search item, category, location..." />
+      <select id="filterStatus">
+        <option value="">All Status</option>
+        <option>Lost</option>
+        <option>Found</option>
+        <option>Claimed</option>
+        <option>Returned</option>
+      </select>
+    </section>
+
+    <section class="panel" id="items">
+      <h2>Item Records</h2>
+      <div id="itemList" class="grid"></div>
+    </section>
+
+    <section class="panel" id="claims">
+      <h2>Claim Requests</h2>
+      <div id="claimList"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
